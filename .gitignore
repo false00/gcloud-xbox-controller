@@ -1,0 +1,18 @@
+# Build outputs
+build/
+*.apk
+*.apk.idsig
+*.exe
+*.class
+*.dex
+
+# Signing keys
+*.keystore
+*.jks
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
