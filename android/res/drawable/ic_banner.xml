@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Leanback / Handheld Mode landscape banner -->
+    <path
+        android:fillColor="#16191E"
+        android:pathData="M0,0h320v180h-320z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#262C36"
+        android:strokeWidth="2"
+        android:pathData="M8,8h304v164h-304z" />
+    <!-- Centered minimalist controller silhouette -->
+    <path
+        android:fillColor="#F2F4F7"
+        android:pathData="M116,52h88c19,0 30,13 30,32v14c0,14 -9.5,24 -21.5,24c-8.8,0 -15,-5.5 -20,-13.5h-65c-5,8 -11.2,13.5 -20,13.5c-12,0 -21.5,-10 -21.5,-24V84c0,-19 11,-32 30,-32z" />
+    <path
+        android:fillColor="#16191E"
+        android:pathData="M115,72h9v9h9v9h-9v9h-9v-9h-9v-9h9z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M196,69a6.5,6.5 0 1,0 0,13a6.5,6.5 0 1,0 0,-13z" />
+    <path
+        android:fillColor="#F87171"
+        android:pathData="M210,81a6.5,6.5 0 1,0 0,13a6.5,6.5 0 1,0 0,-13z" />
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M196,93a6.5,6.5 0 1,0 0,13a6.5,6.5 0 1,0 0,-13z" />
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M182,81a6.5,6.5 0 1,0 0,13a6.5,6.5 0 1,0 0,-13z" />
+</vector>

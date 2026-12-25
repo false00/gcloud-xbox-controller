@@ -193,7 +193,7 @@ public final class XboxBleService extends Service implements XboxBleHidServer.Li
 
     private Notification buildNotification(String text) {
         Intent openIntent = new Intent(this, MainActivity.class);
-        openIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        openIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent openPi = PendingIntent.getActivity(
                 this, 0, openIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
@@ -205,7 +205,7 @@ public final class XboxBleService extends Service implements XboxBleHidServer.Li
         return new Notification.Builder(this, CHANNEL_ID)
                 .setContentTitle("G Cloud Controller")
                 .setContentText(text)
-                .setSmallIcon(R.drawable.ic_launcher)
+                .setSmallIcon(R.drawable.ic_notif_gamepad)
                 .setOngoing(true)
                 .setContentIntent(openPi)
                 .addAction(new Notification.Action.Builder(null, "Stop", stopPi).build())

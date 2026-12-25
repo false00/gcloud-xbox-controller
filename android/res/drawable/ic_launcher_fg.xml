@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist gamepad silhouette centered inside Android's 66dp adaptive safe zone -->
+    <path
+        android:fillColor="#F2F4F7"
+        android:pathData="M37,39h34c8.5,0 14,6 14,15v6c0,6.8 -4.4,11.5 -10,11.5c-4.1,0 -6.9,-2.5 -9.3,-6.2h-23.4c-2.4,3.7 -5.2,6.2 -9.3,6.2c-5.6,0 -10,-4.7 -10,-11.5v-6c0,-9 5.5,-15 14,-15z" />
+    <!-- D-pad cutout -->
+    <path
+        android:fillColor="#1B1F26"
+        android:pathData="M35.5,47.5h4.2v4.2h4.2v4.2h-4.2v4.2h-4.2v-4.2h-4.2v-4.2h4.2z" />
+    <!-- Classic understated ABXY dots -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M70,46.8a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z" />
+    <path
+        android:fillColor="#F87171"
+        android:pathData="M76.8,52.2a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z" />
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M70,57.6a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z" />
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M63.2,52.2a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z" />
+</vector>
