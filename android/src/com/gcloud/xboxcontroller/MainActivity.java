@@ -9,6 +9,8 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.StateListDrawable;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -35,6 +37,7 @@ public final class MainActivity extends Activity implements XboxBleService.UiCal
 
     private static final float STICK_DEADZONE = 0.04f;
     private static final float TRIGGER_DEADZONE = 0.02f;
+    private static final String KEY_SCREENSHOT_SHORTCUT = "gamepad_screenshot_shortcut_key";
 
     private final XboxBleProtocol.GamepadState padState = new XboxBleProtocol.GamepadState();
     private final Handler uiHandler = new Handler(Looper.getMainLooper());
@@ -42,6 +45,7 @@ public final class MainActivity extends Activity implements XboxBleService.UiCal
     private XboxBleService bleService;
     private boolean serviceBound = false;
     private boolean screenDimmed = false;
+    private boolean pendingDisableScreenshotChord = false;
 
     private TextView statusText;
     private View statusDot;
@@ -51,6 +55,7 @@ public final class MainActivity extends Activity implements XboxBleService.UiCal
     private View blackoutOverlay;
     private Button rumbleBtn;
     private Button dimBtn;
+    private Button disableShotBtn;
 
     private final ServiceConnection serviceConnection = new ServiceConnection() {
         @Override
@@ -100,6 +105,11 @@ public final class MainActivity extends Activity implements XboxBleService.UiCal
     protected void onResume() {
         super.onResume();
         hideSystemUi();
+        if (pendingDisableScreenshotChord && Settings.System.canWrite(this)) {
+            pendingDisableScreenshotChord = false;
+            disableGCloudScreenshotChord();
+        }
+        refreshScreenshotShortcutButton();
     }
 
     @Override
@@ -289,6 +299,16 @@ public final class MainActivity extends Activity implements XboxBleService.UiCal
         hintText.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         footer.addView(hintText);
 
+        disableShotBtn = makeQuietButton("Disable Start+Select Shot", v -> {
+            if (Settings.System.canWrite(this)) {
+                disableGCloudScreenshotChord();
+            } else {
+                pendingDisableScreenshotChord = true;
+                Intent intent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS,
+                        Uri.parse("package:" + getPackageName()));
+                startActivity(intent);
+            }
+        });
         Button advBtn = makeQuietButton("Re-advertise", v -> {
             ensureServiceRunning();
             if (bleService != null) {
@@ -297,9 +317,11 @@ public final class MainActivity extends Activity implements XboxBleService.UiCal
         });
         Button btBtn = makeQuietButton("Bluetooth Settings", v ->
                 startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)));
+        footer.addView(disableShotBtn);
         footer.addView(advBtn);
         footer.addView(btBtn);
         main.addView(footer);
+        refreshScreenshotShortcutButton();
 
         root.addView(main, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
@@ -364,6 +386,29 @@ public final class MainActivity extends Activity implements XboxBleService.UiCal
         b.setLayoutParams(lp);
         b.setOnClickListener(listener);
         return b;
+    }
+
+    private boolean isGCloudScreenshotChordActive() {
+        if (!"GR0006".equalsIgnoreCase(Build.MODEL)) return false;
+        return Settings.System.getInt(getContentResolver(), KEY_SCREENSHOT_SHORTCUT, 0) >= 0;
+    }
+
+    private void refreshScreenshotShortcutButton() {
+        if (disableShotBtn != null) {
+            disableShotBtn.setVisibility(isGCloudScreenshotChordActive() ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private void disableGCloudScreenshotChord() {
+        try {
+            Settings.System.putInt(getContentResolver(), KEY_SCREENSHOT_SHORTCUT, -1);
+            refreshScreenshotShortcutButton();
+            if (hintText != null) {
+                hintText.setText("Disabled G Cloud Start + Select screenshot shortcut");
+            }
+        } catch (Exception ignored) {
+            refreshScreenshotShortcutButton();
+        }
     }
 
     private void toggleBlackout(boolean dim) {

@@ -116,6 +116,10 @@ To sign releases with a persistent keystore in forks, optionally set repository 
 
 ## Troubleshooting
 
+- **Pressing Start + Select takes a screenshot on the G Cloud:** Logitech's firmware binds `Select + Start` to take screenshots by default (`gamepad_screenshot_shortcut_key = 0`). If enabled, **G Cloud Controller** shows a **Disable Start+Select Shot** button in the bottom bar to turn it off with one tap — or run:
+  ```powershell
+  adb shell settings put system gamepad_screenshot_shortcut_key -1
+  ```
 - **`GR0006` doesn't reconnect after tapping Stop or rebooting the G Cloud:** Open **G Cloud Controller** on your G Cloud, then run `gcloud-reconnect.exe` (from Releases) or `.\reconnect-gcloud.ps1` on Windows.
 - **Device paired before installing the app and doesn't show up as a controller:** Remove `GR0006` in Windows Bluetooth settings, open **G Cloud Controller** so it is actively advertising `0x1812`, and pair again.
 - **USB ADB doesn't list the G Cloud on Windows:** Google's current Platform-Tools (`adb` 35+) can talk directly to Windows' generic WinUSB driver when `ADB_LIBUSB=1` is set (`scripts\build-apk.ps1` sets this automatically).
